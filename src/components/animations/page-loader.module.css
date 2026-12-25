@@ -1,0 +1,56 @@
+/* ---------- First-load bar (PageLoader) ---------- */
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: 100%;
+  height: 3px;
+  background: var(--color-accent);
+  transform-origin: left;
+  pointer-events: none;
+  animation: bar 900ms ease-out forwards;
+}
+
+/* Only transform and opacity animate (compositor only, no layout or paint work) */
+@keyframes bar {
+  0% { transform: scaleX(0); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; visibility: hidden; }
+}
+
+/* ---------- Route loading screen (BrandLoader) ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #fff;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(225 6 0 / 0.12);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.logo { width: 40px; height: auto; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar { display: none; }
+  .ring { animation-duration: 3s; }
+}
